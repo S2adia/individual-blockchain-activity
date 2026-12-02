@@ -1,0 +1,20 @@
+{
+  "name": "team-repo",
+  "version": "1.0.0",
+  "description": "DIDLab blockchain project - Milestone M1 (Week 4 Guided Activity)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "console:didlab": "hardhat console --network didlab",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:didlab": "hardhat run scripts/deploy.js --network didlab"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

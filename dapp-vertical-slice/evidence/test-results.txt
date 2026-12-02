@@ -1,0 +1,86 @@
+
+
+  EngagementEscrow
+    deployment
+      ✔ stores the registry and constants (311ms)
+      ✔ rejects a zero or non-contract registry
+    happy path
+      ✔ create -> accept -> deliver -> accept delivery -> withdraw, paid exactly once
+    creation validation (invalid inputs)
+      ✔ rejects an unverified provider
+      ✔ rejects zero value
+      ✔ rejects client == provider
+      ✔ rejects the zero address
+      ✔ rejects a zero spec hash
+      ✔ rejects periods outside [1 hour, 180 days]
+      ✔ rejects plain ETH transfers
+      ✔ rejects unknown engagement ids
+    role and state restrictions (unauthorized callers)
+      ✔ only the provider can accept, decline, deliver and withdraw
+      ✔ only the client can cancel, accept delivery, cancel overdue and refund
+      ✔ rejects actions in the wrong state
+      ✔ rejects a zero deliverable hash
+    cancellation and refunds
+      ✔ client cancels a requested engagement and is refunded exactly once
+      ✔ provider declines; client is refunded
+    verification gating
+      ✔ suspended provider cannot accept; client can still cancel and refund
+      ✔ provider whose credential expired cannot accept
+      ✔ accept window is enforced (deadline itself is still in time)
+      ✔ accepting exactly at acceptBy succeeds
+      ✔ accepted engagement can still finish after the provider is revoked
+    timeouts
+      ✔ delivery timeout: provider cannot deliver late; client cancels overdue then refunds
+      ✔ review timeout: anyone completes with clientConfirmed == false; provider withdraws
+      ✔ client may still accept delivery after reviewBy if nobody completed it
+    security
+      ✔ force-sent ETH does not affect payouts
+      ✔ reentrancy attempt on withdraw fails; funds paid once
+      ✔ conserves balance across mixed cancel / complete / withdraw flows
+
+  ProjectAnchor
+    ✔ sets the deployer as owner
+    ✔ anchors a commitment and emits the event
+    ✔ rejects a non-owner
+    ✔ rejects an empty commitment
+
+  ProviderVerify
+    ✔ Should assign the admin role correctly
+    ✔ Should assign the verifier role correctly
+    ✔ Should initially mark a provider as unverified
+    ✔ Should verify a provider successfully
+    ✔ Should reject verification by unauthorized users
+    ✔ Should reject zero address verification
+    ✔ Should reject an invalid expiry timestamp
+    ✔ Should mark an expired provider as unverified
+    ✔ Should suspend a verified provider
+    ✔ Should reinstate a suspended provider
+    ✔ Should reject revocation by unauthorized users
+    ✔ Should permanently revoke a provider
+
+  ServiceRegistry
+    roles
+      ✔ gives the deployer ADMIN only
+      ✔ emits RoleGranted and RoleRevoked
+      ✔ refuses grantRole from a non-admin
+      ✔ refuses granting a role to the zero address
+    success paths
+      ✔ lets a provider anchor a record
+      ✔ lets a client verify the record and records who and when
+    required refusals
+      ✔ 1. refuses an anchor without the PROVIDER role
+      ✔ 2. refuses a verify without the CLIENT role
+      ✔ 3. refuses self-verification even when the provider also holds CLIENT
+      ✔ 4. refuses verification of a record that does not exist
+      ✔ 5. refuses anchoring the same recordId twice
+      ✔ 6a. refuses an anchor after the PROVIDER role is revoked
+      ✔ 6b. refuses a verify after the CLIENT role is revoked
+      ✔ refuses verifying an already-verified record
+    input validation
+      ✔ refuses an empty digest
+      ✔ refuses an empty CID
+      ✔ refuses a zero recordId
+
+
+  61 passing (709ms)
+
