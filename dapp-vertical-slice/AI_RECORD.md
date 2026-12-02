@@ -1,11 +1,35 @@
-# AI Usage Record
+## DApp Vertical Slice — Individual Activity
 
+**Student:** Sadia Alam  
+**Date:** December 2, 2026  
+**AI tool:** ChatGPT
 
+### Assistance and verification
 
-| Field | Entry |
-| --- | --- |
-| **Tools used (or "none")** | ChatGPT/Codex , claude|
-| **What you asked for** | Our team took AI's help in breaking down the milestone1 requirements. AI helped us to understand the DIDLab read-only verification activity; organizing and referencing the A3 trust-boundary diagram; developing and refining the B3 suitability verdict and verifier sentence; converting the completed proposal into Markdown; and using Git to add documentation, integrate teammate commits, resolve conflicts, and keep the original proposal separate from the new Milestone 1 proposal. A2, B2, C2, and C3 were completed by Maisha Islam with AI's help and Sadia Alam contributed to A1, B1, C1, D3, B3, E2 and compiled the contract, ran the four tests, gathered the D3 evidence, added the DIDLab verification script, and updated the README. Both of us did the verdict(B3) and milestone planning(E1) together with a solid discussion along AI's help.
-| **What it produced** | The AI produced breakdown of the M1, explanations of the DIDLab verification steps, suggested wording and structure for the B3 verdict and verifier sentence, guidance for storing and referencing the trust-boundary diagram, Markdown formatting for the proposal, and Git commands for staging files, rebasing, resolving conflicts, restoring a previous file version, and pushing changes. |
-| **How you verified it** | The team reviewed the AI-assisted wording against the course requirements and the actual project design. The chain ID was checked directly on DIDLab, the Solidity contract was compiled, and all four tests were run successfully. The team checked file locations and Markdown rendering in VS Code and GitHub, reviewed `git status` and `git log`, and confirmed that `INITIAL_ACT_PROPOSAL.md` retained its original text while `PROPOSAL.md` remained a separate Milestone 1 file. |
-| **What it got wrong** | AI guidance initially contributed to incorrect proposal file placement and an unintended change to the initial proposal. The team identified the problem, restored the original proposal from Git history, and added the new proposal separately. Some suggested image references needed adjustment to match the repository. The team also rejected any implication that blockchain registration proves real-world authorship; the final design only verifies the recorded file commitment and ownership-transfer history. |
+| Task | AI assistance | Human verification / outcome |
+| --- | --- | --- |
+| Assignment interpretation | Explained requirements and proposed an evidence collection workflow. | Student followed the workflow and collected available evidence. |
+| Transaction lifecycle | Guided successful, pending, reverted and rejected transaction demonstrations. | Student operated MetaMask and inspected the application and DIDLab explorer. |
+| Source code interpretation | Reviewed transaction receipt handling, event subscriptions and state refresh logic. | Observed application behavior and explorer records were used as evidence; the exact revert reason was not independently decoded. |
+| Repository preparation | Suggested copying the committed team source snapshot into a separate activity directory, excluding local secrets and unnecessary files. | Student executed the commands and pushed the source to the individual repository. Full security and ABI-format compliance checks remain unverified. |
+| Contract testing | Suggested Hardhat commands and saving test output. | Student ran the tests: 61 passing, 0 failures, 709 ms. |
+| Documentation | Assisted with README, AI record, report organization and individual analysis drafting. | Student is responsible for reviewing the final wording and matching claims to the actual screenshots and transaction records. |
+
+### Representative prompts and decisions
+
+- Asked how to demonstrate wallet connectivity, network handling and the four transaction outcomes.
+- Asked how to interpret explorer receipts and event logs and explain the interface's state updates.
+- Asked how to reuse the existing individual GitHub repository without changing the team repository or previous activity.
+- Asked for activity-specific README and AI record files.
+
+The existing team implementation and deployed DIDLab contracts were reused. No new contract deployment or application code change was required for the demonstrated activity. The source snapshot was copied into `dapp-vertical-slice/` within the individual repository. The original team implementation remains attributed to both team members.
+
+### Limitations and rejected alternatives
+
+- A complete independent clean-environment test was not performed because an independent tester was unavailable. No independent run is claimed.
+- The pending screenshot captures frontend pending status after MetaMask had already reported confirmation.
+- A simulation refusal was not used as evidence of an on-chain revert. The student used the local development-only simulation bypass to submit a real transaction that failed on DIDLab.
+- Debugging the slow engagement-history read was deferred; no performance improvement is claimed.
+- A separate new repository and contract redeployment were not pursued; the existing individual repository and team deployment were reused.
+
+AI was used for guidance, interpretation and drafting. The student manually executed the blockchain transactions, collected evidence and ran the tests. This section records the individual activity and is intended to be appended to the existing team AI development record, not to erase it.
