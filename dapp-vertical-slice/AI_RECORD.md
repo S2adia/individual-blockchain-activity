@@ -1,7 +1,6 @@
 ## DApp Vertical Slice — Individual Activity
 
 **Student:** Sadia Alam  
-**Date:** December 2, 2026  
 **AI tool:** ChatGPT
 
 ### Assistance and verification
